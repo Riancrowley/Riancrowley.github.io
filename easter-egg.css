@@ -9,7 +9,39 @@ html, body {
 }
 
 body {
-  background: #000 url("Images/grunch.gif") center / cover no-repeat;
+  background: #000;
+}
+
+body {
+  background: #000;
+}
+
+.bg {
+  position: fixed;
+  inset: 0;                      /* fills the whole screen */
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  pointer-events: none;          /* clicks pass through to the button */
+}
+
+.bg-gif {
+  background-image: url("Images/grunch.gif");
+  z-index: 0;
+}
+
+.bg-paul {
+  background-image: url("Images/paul.jpg");
+  z-index: 1;
+  animation: fadeOut 15.5s ease 2s forwards;
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; }
+}
+
+.nav-btn {
+  z-index: 2;                    /* keeps the button above both layers */
 }
 
 .nav-btn {

@@ -4,11 +4,19 @@
     <link rel="stylesheet" href="easter-egg.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="script.js" defer></script>
+    <script src="easterscript.js" defer></script>
     <title>little easter egg</title>
 </head>
 <body>
+    <script>
+        setTimeout(() => {
+            document.querySelector(".bg-gif").style.backgroundImage =
+            'url("Images/grunch.gif?" + Date.now() + ")';
+            }, 2800);
+    </script>
     <audio id="music" src="Music/xxx.mp3" loop preload="auto"></audio>
+    <div class="bg bg-gif"></div>
+    <div class="bg bg-paul"></div>
      <a class="nav-btn" href="index.html">go back...</a>
     
 </body>
