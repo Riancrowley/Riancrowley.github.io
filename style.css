@@ -161,3 +161,41 @@ body{
     animation-duration: 0.01s;
   }
 }
+
+/* Fix mobile browser address-bar height, and stop the animation causing sideways scroll */
+body {
+  height: 100vh;
+  height: 100dvh;
+  overflow-x: hidden;
+}
+
+.stage {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+@media (max-width: 600px) {
+
+  /* 1. Heading bigger than the click text */
+  .heading {
+    font-size: clamp(1.75rem, 8vw, 2.5rem);
+  }
+  .click {
+    font-size: 1rem;
+  }
+
+  /* 2. Show the whole background photo instead of cropping it */
+  body {
+    background-size: contain;
+  }
+
+  /* 3. Bigger banner and cakes */
+  .banner {
+    height: clamp(5rem, 14vh, 8rem);
+    width: 100%;
+    object-fit: cover;
+  }
+  .cake {
+    width: clamp(5rem, 22vw, 8rem);
+  }
+}
