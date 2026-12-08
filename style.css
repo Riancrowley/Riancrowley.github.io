@@ -186,7 +186,9 @@ body{
   }
 
   body {
-    background-size: contain;
+      height: 100vh;
+      height: 100dvh;
+      background-position: center top;
   }
 
   .banner {
