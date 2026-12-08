@@ -1,5 +1,15 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+
 body{
-    background-color: #222; /* to server as "filler" */
+  background-color:#EEBDD2; /* to server as "filler" */
   color: #fff;
   font-family: "Fredericka the Great", serif;
   padding: 0;
@@ -54,7 +64,9 @@ body{
 /* All cards share one grid cell, so each appears exactly where the last one was */
 .stage {
   min-height: 100vh;
+  min-height: 100dvh;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);  /* stops long text from stretching the column */
   place-items: center;
 }
 
@@ -68,7 +80,8 @@ body{
   border-radius: 12px;
   cursor: pointer;
   user-select: none;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8), 0 0 2px rgba(0, 0, 0, 0.9)
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8), 0 0 2px rgba(0, 0, 0, 0.9);
+  overflow-wrap: anywhere;   /* long words break instead of overflowing */
 
 }
 
@@ -163,39 +176,48 @@ body{
 }
 
 /* Fix mobile browser address-bar height, and stop the animation causing sideways scroll */
-body {
-  height: 100vh;
-  height: 100dvh;
-  overflow-x: hidden;
-}
-
-.stage {
-  min-height: 100vh;
-  min-height: 100dvh;
-}
-
 @media (max-width: 600px) {
 
-  /* 1. Heading bigger than the click text */
   .heading {
-    font-size: clamp(1.75rem, 8vw, 2.5rem);
+    font-size: clamp(1.4rem, 6.5vw, 2rem);
   }
   .click {
-    font-size: 1rem;
+    font-size: 0.9rem;
   }
 
-  /* 2. Show the whole background photo instead of cropping it */
   body {
     background-size: contain;
   }
 
-  /* 3. Bigger banner and cakes */
   .banner {
-    height: clamp(5rem, 14vh, 8rem);
+    height: clamp(2.5rem, 7vh, 4rem);
     width: 100%;
     object-fit: cover;
   }
   .cake {
-    width: clamp(5rem, 22vw, 8rem);
+    width: clamp(2.5rem, 11vw, 4rem);
   }
+}
+
+.nav-btn {
+  position: fixed;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  padding: 0.75rem 1.5rem;
+  font-family: monospace;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #fff;
+  text-decoration: none;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.nav-btn:hover,
+.nav-btn:focus-visible {
+  background: rgba(0, 0, 0, 0.75);
 }
