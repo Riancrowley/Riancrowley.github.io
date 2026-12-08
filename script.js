@@ -14,21 +14,34 @@ const images= [
     "Images/Snapchat-1779499350.jpg",
 ]
 
-window.onload = () => {
-  // preloading
-  document.body.style.backgroundImage = `url(${images[0]})`
-  document.querySelector('.hidden').src = images[1]
-  let i = 1
-  setInterval(() => {
-    document.body.style.backgroundImage = `url(${images[i++]})`
+// How much of a photo you're willing to lose to fill the screen.
+// 0.25 = up to 25% may be cropped; anything more crops use contain instead.
+const MAX_CROP = 0.25;
 
-    if (i === images.length) i = 0
-    else {
-      // preload the next image, so that it transitions smoothly
-      document.querySelector('.hidden').src = images[i]
-    }
-  }, 3200)
+function applyBg(url) {
+  const img = new Image();
+  img.onload = () => {
+    const screenRatio = window.innerWidth / window.innerHeight;
+    const imgRatio = img.naturalWidth / img.naturalHeight;
+
+    // Share of the photo that stays visible if it fills the screen
+    const visible = Math.min(imgRatio / screenRatio, screenRatio / imgRatio);
+    const cropped = 1 - visible;
+
+    document.body.style.backgroundSize = cropped <= MAX_CROP ? "cover" : "contain";
+    document.body.style.backgroundImage = `url("${url}")`;
+  };
+  img.src = url;
 }
+
+window.onload = () => {
+  applyBg(images[0]);
+  let i = 1;
+  setInterval(() => {
+    applyBg(images[i]);
+    i = (i + 1) % images.length;
+  }, 3200);
+};
 
 const music = document.getElementById("music");
 music.volume = 0.5; // 0 to 1
