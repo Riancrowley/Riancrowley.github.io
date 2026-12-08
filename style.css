@@ -1,0 +1,163 @@
+body{
+    background-color: #222; /* to server as "filler" */
+  color: #fff;
+  font-family: "Fredericka the Great", serif;
+  padding: 0;
+  margin: 0;
+  height: 100vh;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transition: background-image 1s;
+}
+
+
+.decorations {
+  position: absolute;      /* sits on top of the page, doesn't push the cards down */
+  top: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;    /* clicks pass through to the cards */
+  z-index: 1;
+}
+
+.banner {
+  display: block;
+  width: 100%;             /* stretches across the whole top */
+  height: clamp(2rem, 9vw, 6rem);            /* keeps the proportions */
+}
+
+.cake {
+  position: absolute;
+  top: 100%;               /* starts right below the banner */
+  margin-top: 0.5rem;
+  width: clamp(0.5rem, 4vw, 4rem);
+  height: auto;
+}
+
+.cake-left {
+  left: 1rem;
+}
+
+.cake-right {
+  right: 1rem;
+  transform: scaleX(-1);   /* mirrors it so the two cakes face each other */
+}
+
+
+
+
+.hidden {
+  display: none;
+}
+
+/* All cards share one grid cell, so each appears exactly where the last one was */
+.stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+}
+
+.card {
+  width: min(96vw, 80rem);
+  padding: 1.5rem 1.75rem;
+  font-size: clamp(3rem, 10vw, 4.5rem);
+  text-align: center;
+  line-height: 1.2;
+  grid-area: 1 / 1;
+  border-radius: 12px;
+  cursor: pointer;
+  user-select: none;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8), 0 0 2px rgba(0, 0, 0, 0.9)
+
+}
+
+.card .letter {
+  /* hue steps around the color wheel, so each letter gets a different color */
+  color: hsl(calc(var(--i) * 40), 100%, 65%);
+  font-weight: 700;
+
+  /* dark outline-style shadow keeps every color readable */
+  text-shadow:
+    0 0 2px rgba(0, 0, 0, 0.9),
+    0 2px 4px rgba(0, 0, 0, 0.8),
+    0 0 10px rgba(0, 0, 0, 0.6);
+}
+
+.heading{
+
+    font-family: sans-serif;
+    text-transform: uppercase;
+    font-family: sans-serif;
+    text-transform: uppercase;
+    /*white-space: nowrap;    */            /* keeps it on one line */
+    font-size: clamp(0.9rem, 4.8vw, 4.5rem);
+    
+}
+
+.click{
+    font-size:1.5rem;
+    font-family: monospace;
+    font-weight: bold;
+    
+}
+
+.present {
+  width: min(50vw, 20rem);
+  height: auto;
+  border-radius: 12px;
+}
+
+.pics {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.pics img {
+  width: 46%;         
+  max-width: 30rem;  
+  height: auto;
+  margin: 0;         
+  border-radius: 12px;
+}
+
+/* Make sure the hidden attribute always wins */
+.card[hidden] {
+  display: none;
+}
+
+/* Crazy fast grow/shrink, ending at scale(0) */
+.card.frenzy {
+  animation: frenzy 0.4s ease-in-out forwards;
+}
+
+/* The next card pops in */
+.card.appear {
+  animation: appear 0.3s ease-out;
+}
+
+@keyframes frenzy {
+  0%   { transform: scale(1); }
+  15%  { transform: scale(1.8); }
+  30%  { transform: scale(0.4); }
+  45%  { transform: scale(2.2); }
+  60%  { transform: scale(0.3); }
+  75%  { transform: scale(1.6); }
+  90%  { transform: scale(0.5); }
+  100% { transform: scale(0); }
+}
+
+@keyframes appear {
+  from { transform: scale(0); }
+  to   { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card.frenzy,
+  .card.appear {
+    animation-duration: 0.01s;
+  }
+}
