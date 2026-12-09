@@ -18,11 +18,11 @@ body {
 
 .bg {
   position: fixed;
-  inset: 0;                      /* fills the whole screen */
+  inset: 0;                     
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
-  pointer-events: none;          /* clicks pass through to the button */
+  pointer-events: none;       
 }
 
 .bg-gif {
@@ -41,7 +41,7 @@ body {
 }
 
 .nav-btn {
-  z-index: 2;                    /* keeps the button above both layers */
+  z-index: 2;                  
 }
 
 .nav-btn {

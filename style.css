@@ -9,7 +9,7 @@ html, body {
 
 
 body{
-  background-color:#FCC7FF; /* to server as "filler" */
+  background-color:#FCC7FF; 
   color: #fff;
   font-family: "Fredericka the Great", serif;
   padding: 0;
@@ -23,23 +23,23 @@ body{
 
 
 .decorations {
-  position: absolute;      /* sits on top of the page, doesn't push the cards down */
+  position: absolute;     
   top: 0;
   left: 0;
   width: 100%;
-  pointer-events: none;    /* clicks pass through to the cards */
+  pointer-events: none;    
   z-index: 1;
 }
 
 .banner {
   display: block;
-  width: 100%;             /* stretches across the whole top */
-  height: clamp(2rem, 9vw, 6rem);            /* keeps the proportions */
+  width: 100%;            
+  height: clamp(2rem, 9vw, 6rem);          
 }
 
 .cake {
   position: absolute;
-  top: 100%;               /* starts right below the banner */
+  top: 100%;              
   margin-top: 0.5rem;
   width: clamp(0.5rem, 4vw, 4rem);
   height: auto;
@@ -51,7 +51,7 @@ body{
 
 .cake-right {
   right: 1rem;
-  transform: scaleX(-1);   /* mirrors it so the two cakes face each other */
+  transform: scaleX(-1);   
 }
 
 
@@ -61,12 +61,12 @@ body{
   display: none;
 }
 
-/* All cards share one grid cell, so each appears exactly where the last one was */
+
 .stage {
   min-height: 100vh;
   min-height: 100dvh;
   display: grid;
-  grid-template-columns: minmax(0, 1fr);  /* stops long text from stretching the column */
+  grid-template-columns: minmax(0, 1fr);  
   place-items: center;
 }
 
@@ -81,16 +81,14 @@ body{
   cursor: pointer;
   user-select: none;
   /* text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8), 0 0 2px rgba(0, 0, 0, 0.9); */
-  overflow-wrap: anywhere;   /* long words break instead of overflowing */
+  overflow-wrap: anywhere;   
 
 }
 
 .card .letter {
-  /* hue steps around the color wheel, so each letter gets a different color */
   color: hsl(calc(var(--i) * 40), 100%, 65%);
   font-weight: 700;
 
-  /* dark outline-style shadow keeps every color readable */
   text-shadow:
     -2px -2px 0 #000,
      2px -2px 0 #000,
@@ -105,7 +103,6 @@ body{
     text-transform: uppercase;
     font-family: sans-serif;
     text-transform: uppercase;
-    /*white-space: nowrap;    */            /* keeps it on one line */
     font-size: clamp(0.9rem, 4.8vw, 4.5rem);
     
 }
@@ -139,17 +136,15 @@ body{
   border-radius: 12px;
 }
 
-/* Make sure the hidden attribute always wins */
 .card[hidden] {
   display: none;
 }
 
-/* Crazy fast grow/shrink, ending at scale(0) */
+
 .card.frenzy {
   animation: frenzy 0.4s ease-in-out forwards;
 }
 
-/* The next card pops in */
 .card.appear {
   animation: appear 0.3s ease-out;
 }
@@ -177,7 +172,7 @@ body{
   }
 }
 
-/* Fix mobile browser address-bar height, and stop the animation causing sideways scroll */
+
 @media (max-width: 600px) {
 
   .heading {
